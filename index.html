@@ -151,7 +151,7 @@ select option{background:#1f1c1a;color:#efe9e3}
 
 /* recipe form */
 #be .card:first-of-type{margin-top:12px}
-.dart{display:block;height:112px;margin:0 0 12px;text-align:center;cursor:pointer;position:relative}
+.dart{height:112px;margin:0 0 12px}
 .dart svg,.dart img{height:112px;max-width:100%;object-fit:contain}
 .rat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:16px}
 .k{position:relative;padding:12px 12px 12px 16px}
@@ -169,10 +169,29 @@ select option{background:#1f1c1a;color:#efe9e3}
 /* ---------- grind ---------- */
 .pair{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:8px}
 .pair .card{margin:0;text-align:center}
-.gart{display:block;height:128px;cursor:pointer;position:relative}
-.gart svg,.gart img{height:128px;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.car{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.car>*{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;position:relative}
+.car label{display:flex;justify-content:center;align-items:center;cursor:pointer}
+.gart{height:144px}
+.gart svg,.gart img{height:128px;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.pick{position:relative;text-align:center}
+.pick>b{display:block;font-size:14px;line-height:20px;font-weight:500;border-radius:8px}
+.pick select{position:absolute;inset:0;width:100%;opacity:0;pointer-events:none}
+.pick select:focus-visible+b{outline:2px solid var(--acc)}
+.dots{display:flex;justify-content:center;gap:4px;height:4px;margin:8px 0 12px}
+.dots i{width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.25;transition:opacity .16s var(--ease)}
+.dots i.on{opacity:1}
+#be .pick>b{font-size:16px;line-height:24px}
+.gcar{margin-top:20px;border-top:1px solid var(--line);outline-offset:-2px}
+.gs{display:flex;align-items:center;gap:20px;padding:16px 0 4px}
+.gs .ga{flex:0 0 96px;display:flex;justify-content:center}
+.gs svg,.gs img{height:104px;max-width:96px;object-fit:contain}
+.gs p{margin:0;font-size:14px;line-height:20px;color:var(--mut)}
+.gs p.gn{font-size:16px;line-height:24px;color:var(--ink)}
+.gs b{display:block;font-size:28px;line-height:36px;font-weight:500;font-variant-numeric:tabular-nums}
+.gcar+.dots{margin-bottom:0;padding-bottom:16px;box-sizing:content-box;border-bottom:1px solid var(--line)}
 .gart input,.dart input{position:absolute!important;opacity:0;width:1px!important;height:1px!important;left:0;top:0;pointer-events:none}
-.pair select.in{width:100%;text-align-last:center;padding:0 16px;font-size:14px;font-weight:500;color:var(--ink)}
 .pair input:not(.in):not([type=file]){width:100%;text-align:center;border:0;background:none;padding:0;font-size:44px;font-weight:500;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .pair small{display:block;font-size:14px;color:var(--mut);min-height:1.5em}
 .dial{touch-action:none;width:100%;max-width:180px;display:block;margin:8px auto 0;cursor:grab}
@@ -309,7 +328,11 @@ details ul{padding-left:20px;font-size:14px;color:var(--mut)}
 <label>From your shelf<select class="in" id="bsh"></select></label>
 <label>Beans<input class="in" id="bean" type="text" placeholder="Optional" autocomplete="off"></label>
 <label>Roaster<input class="in" id="roaster" type="text" placeholder="Optional" autocomplete="off"></label>
-<label>Grinder<select class="in" id="bg"></select></label>
+</div>
+</div>
+<div class="card"><h2>Grinder</h2>
+<div class="dart car" id="bgart"></div><div class="pick"><select id="bg" aria-label="Grinder"></select><b aria-hidden="true"></b></div>
+<div class="f">
 <label>Setting<input class="in" id="bs" type="text" inputmode="decimal"></label>
 </div>
 <p class="note" id="gh"></p>
@@ -317,9 +340,8 @@ details ul{padding-left:20px;font-size:14px;color:var(--mut)}
 
 <div class="card">
 <h2>Brewer</h2>
-<label class="dart" id="dart" title="Tap to use your own photo"></label>
+<div class="dart car" id="dart"></div><div class="pick"><select id="br" aria-label="Dripper"></select><b aria-hidden="true"></b></div>
 <div class="f">
-<label>Dripper<select class="in" id="br"></select></label>
 <label>Filter<select class="in" id="fl"></select></label>
 <label>Method<select class="in" id="mt"></select></label>
 </div>
@@ -356,13 +378,13 @@ details ul{padding-left:20px;font-size:14px;color:var(--mut)}
 
 <section class="v" id="vg" hidden>
 <div class="pair">
-<div class="card" id="a"><label class="gart" title="Tap to use your own photo"></label><select class="in" aria-label="From grinder"></select><svg class="dial" viewBox="0 0 180 180" role="slider" tabindex="0" aria-label="From dial"></svg><input type="text" inputmode="decimal" aria-label="From setting"><small></small></div>
+<div class="card" id="a"><div class="gart car"></div><div class="pick"><select aria-label="From grinder"></select><b aria-hidden="true"></b></div><svg class="dial" viewBox="0 0 180 180" role="slider" tabindex="0" aria-label="From dial"></svg><input type="text" inputmode="decimal" aria-label="From setting"><small></small></div>
 <button id="sw" type="button" aria-label="Swap grinders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
-<div class="card" id="b"><label class="gart" title="Tap to use your own photo"></label><select class="in" aria-label="To grinder"></select><svg class="dial" viewBox="0 0 180 180" role="slider" tabindex="0" aria-label="To dial"></svg><input type="text" inputmode="decimal" aria-label="To setting"><small></small></div>
+<div class="card" id="b"><div class="gart car"></div><div class="pick"><select aria-label="To grinder"></select><b aria-hidden="true"></b></div><svg class="dial" viewBox="0 0 180 180" role="slider" tabindex="0" aria-label="To dial"></svg><input type="text" inputmode="decimal" aria-label="To setting"><small></small></div>
 </div>
 <p class="hint" id="h"></p>
 <div class="chips" id="ch"></div>
-<p class="note">Turn a dial or type a number. Tap a grinder to use your own photo.</p>
+<p class="note">Swipe a grinder to change it, or tap it to use your own photo. Turn a dial or type a number.</p>
 <details>
 <summary>Save a match you found</summary>
 <p class="note">When a setting on one grinder tastes the same as a setting on the other, type both numbers above and tap save. The right-hand grinder shifts to match everywhere. Saved on this device.</p>
@@ -488,7 +510,44 @@ const ART={
 };
 let gpics=ls('gp')||{};
 function artFor(id){const p=gpics[id];return p?`<img alt="" src="${esc(String(p).startsWith('data:')?p:(PHO.get(p)||'/_blob/'+p))}">`:BG[id]?`<img alt="" src="${BG[id]}">`:uniq(ART[GT[id]])}
-function paintArt(){for(const k of ['a','b']){const el=$('#'+k+' .gart');const id=gs[k];if(el.dataset.g===id&&el.dataset.p===(gpics[id]||''))continue;el.dataset.g=id;el.dataset.p=gpics[id]||'';el.innerHTML=artFor(id)+'<input type="file" accept="image/*">'}}
+/* swipeable pictures: el scrolls sideways and snaps; pick(id) runs as soon as another picture is nearest */
+function Car(el,ids,slide,pick,start){
+  const dots=document.createElement('div');dots.className='dots';dots.setAttribute('aria-hidden','true');dots.innerHTML=ids.map(()=>'<i></i>').join('');
+  (el.nextElementSibling&&el.nextElementSibling.classList.contains('pick')?el.nextElementSibling:el).after(dots);
+  let cur=start,w=0,held=false,byHand=false,t;
+  /* only a finger, wheel or key may change the choice: layout changes also move the scroll position */
+  const rest=()=>{clearTimeout(t);t=setTimeout(()=>{if(!held){byHand=false;place()}},400)};
+  const hand=()=>{byHand=true;rest()};
+  const mark=()=>[...dots.children].forEach((d,k)=>d.classList.toggle('on',ids[k]===cur));
+  const place=()=>{if(w&&Math.abs(el.scrollLeft-ids.indexOf(cur)*w)>1)el.scrollLeft=ids.indexOf(cur)*w};
+  el.addEventListener('touchstart',()=>{held=true;hand()},{passive:true});
+  for(const n of ['touchend','touchcancel'])el.addEventListener(n,()=>{held=false;hand()},{passive:true});
+  for(const n of ['wheel','keydown','pointerdown'])el.addEventListener(n,hand,{passive:true});
+  const draw=()=>{el.innerHTML=ids.map(slide).join('');place()};
+  el.addEventListener('scroll',()=>{
+    if(!w||el.clientWidth!==w)return;
+    if(!byHand){place();return}
+    rest();
+    const id=ids[Math.max(0,Math.min(ids.length-1,Math.round(el.scrollLeft/w)))];
+    if(id!==cur){cur=id;mark();pick(id)}
+  },{passive:true});
+  new ResizeObserver(()=>{w=el.clientWidth;byHand=held=false;place()}).observe(el);
+  draw();mark();
+  return{draw,set(id){if(id!==cur&&ids.includes(id)){cur=id;mark();place()}}};
+}
+const own=(id,art)=>`<label data-p="${id}" title="Tap to use your own photo">${art}<input type="file" accept="image/*"></label>`;
+/* swiping drives the hidden select, so every other part keeps listening to that */
+const drive=sel=>id=>{sel.value=id;sel.dispatchEvent(new Event('change'))};
+const named=sel=>{sel.nextElementSibling.textContent=sel.selectedOptions[0]?sel.selectedOptions[0].textContent:''};
+const GO=['pm','swm',...G.map(g=>g.id).filter(id=>id!=='pm'&&id!=='swm')];
+const cars={};let artKey='';
+function paintArt(){
+  const key=JSON.stringify(gpics),fresh=key!==artKey;artKey=key;
+  for(const k of ['a','b']){const sel=$('#'+k+' select');
+    if(!cars[k])cars[k]=Car($('#'+k+' .gart'),GO,id=>own(id,artFor(id)),drive(sel),gs[k]);else if(fresh)cars[k].draw();
+    cars[k].set(gs[k]);sel.value=gs[k];named(sel)}
+  if(fresh&&cars.g)cars.g.draw();
+}
 /* rotary dial: 270° sweep, synced with the number field */
 const nice=x=>{const p=10**Math.floor(Math.log10(x)),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p};
 function Dial(svg,onSet){
@@ -532,7 +591,10 @@ function conv(from){
   $('#ofs').innerHTML=Object.keys(gs.o).filter(k=>M[k]&&gs.o[k]).map(k=>`<li>${M[k].n}: shifted ${gs.o[k]>0?'+':''}${r1(gs.o[k])} stock clicks</li>`).join('')||'<li>No saved matches yet.</li>';
   ls('gc3',gs);
 }
-$('#a select').addEventListener('change',e=>{const s=toS(M[gs.a],gs.v);gs.a=e.target.value;gs.v=fromS(M[gs.a],s);conv()});
+/* remembers the exact grind while swiping, so passing a grinder with a coarser scale loses nothing */
+const Keep=()=>{let k=null;return{get:(g,v)=>k&&k.g===g&&k.v===v?k.s:toS(M[g],v),put:(g,v,s)=>{k={g,v,s}}}};
+const keepA=Keep(),keepR=Keep();
+$('#a select').addEventListener('change',e=>{const s=keepA.get(gs.a,gs.v);gs.a=e.target.value;gs.v=fromS(M[gs.a],s);conv();keepA.put(gs.a,gs.v,s)});
 $('#b select').addEventListener('change',e=>{gs.b=e.target.value;conv()});
 $('#a>input').addEventListener('input',e=>{const v=pn(e.target.value);if(!isNaN(v)){gs.v=v;conv('a')}});
 $('#b>input').addEventListener('input',e=>{const v=pn(e.target.value);if(!isNaN(v)){gs.v=fromS(M[gs.a],toS(M[gs.b],v));conv('b')}});
@@ -565,7 +627,16 @@ const BR=[
 const BM={};BR.forEach(x=>BM[x.id]=x);
 const brName=r=>{const x=BM[r.br];if(!x)return '';const f=x.f.find(f=>f[0]===r.fl);return x.n+(f?', '+f[1]:'')};
 $('#br').innerHTML=BR.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');
-function paintDart(){const el=$('#dart');if(el)el.innerHTML=drArt(b.br)+'<input type="file" accept="image/*">'}
+let drKey='';
+function paintDart(){
+  const sel=$('#br'),key=JSON.stringify(gpics),fresh=key!==drKey;drKey=key;
+  if(!cars.d)cars.d=Car($('#dart'),BR.map(x=>x.id),id=>own('dr_'+id,drArt(id)),drive(sel),b.br);else if(fresh)cars.d.draw();
+  cars.d.set(b.br);sel.value=b.br;named(sel);
+}
+function paintGr(){
+  const sel=$('#bg');if(!cars.g)cars.g=Car($('#bgart'),GO,id=>own(id,artFor(id)),drive(sel),sel.value);
+  cars.g.set(sel.value);named(sel);
+}
 function flOpts(){paintDart();const x=BM[b.br]||BR[3];if(!x.f.some(f=>f[0]===b.fl))b.fl=x.f[0][0];$('#fl').innerHTML=x.f.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('');$('#fl').value=b.fl}
 $('#br').addEventListener('change',e=>{b.br=e.target.value;flOpts();ls('bc1',b)});
 $('#fl').addEventListener('change',e=>{b.fl=e.target.value;ls('bc1',b)});
@@ -634,7 +705,7 @@ function bgHint(){
 }
 function fill(){
   $('#bean').value=b.bean;$('#roaster').value=b.roaster;if(!BM[b.br])b.br=D.br;$('#br').value=b.br;flOpts();mtOpts();
-  $('#bg').value=M[b.g]?b.g:'pm';$('#bs').value=b.gv;$('#iv').value=b.iv;
+  $('#bg').value=M[b.g]?b.g:'pm';paintGr();$('#bs').value=b.gv;$('#iv').value=b.iv;
   calc();
 }
 function calc(skip){
@@ -662,7 +733,7 @@ document.querySelectorAll('.lk').forEach(x=>x.addEventListener('click',()=>{b.ke
 $('#pn').addEventListener('click',e=>{const x=e.target.closest('button');if(x){b.pours=+x.dataset.n;calc()}});
 $('#iv').addEventListener('input',e=>{const v=parseInt(e.target.value);if(!isNaN(v)&&v>=0){b.iv=v;calc()}});
 $('#bs').addEventListener('input',e=>{const v=pn(e.target.value);if(!isNaN(v)){b.gv=v;bgHint();ls('bc1',b)}});
-$('#bg').addEventListener('change',e=>{const s=toS(M[b.g],b.gv);b.g=e.target.value;const g=M[b.g];b.gv=+fmt(g,Math.max(0,fromS(g,s)));$('#bs').value=b.gv;bgHint();ls('bc1',b)});
+$('#bg').addEventListener('change',e=>{const s=keepR.get(b.g,b.gv);b.g=e.target.value;const g=M[b.g];b.gv=+fmt(g,Math.min(g.mx,Math.max(0,fromS(g,s))));keepR.put(b.g,b.gv,s);$('#bs').value=b.gv;paintGr();bgHint();ls('bc1',b)});
 $('#bean').addEventListener('input',e=>{b.bean=e.target.value;ls('bc1',b)});
 $('#roaster').addEventListener('input',e=>{b.roaster=e.target.value;ls('bc1',b)});
 const say=t=>{$('#msg').textContent=t;if(t)setTimeout(()=>{if($('#msg').textContent===t)$('#msg').textContent=''},2500)};
@@ -671,7 +742,7 @@ const say=t=>{$('#msg').textContent=t;if(t)setTimeout(()=>{if($('#msg').textCont
 let saved=[],col=null,local=false,cur=null,ready=false;
 function go(m){
   $('#bl').hidden=m!=='list';$('#bv').hidden=m!=='view';$('#be').hidden=m!=='edit';
-  if(m==='view')paintView();
+  if(m==='view'){vsel={};paintView()}
   scrollTo(0,0);
 }
 document.querySelectorAll('[data-go=list]').forEach(x=>x.addEventListener('click',()=>go('list')));
@@ -681,14 +752,21 @@ $('#cx').addEventListener('click',()=>go(b.id&&cur?'view':'list'));
 
 const rec=()=>({bean:b.bean.trim(),roaster:b.roaster.trim(),br:b.br,fl:b.fl,m:b.m,g:b.g,gv:b.gv,cf:r1(b.cf),rt:r2(b.rt),wt:Math.round(b.wt),keep:b.keep,pours:b.pours,iv:b.iv,t:Date.now()});
 
+let vsel={};
 function paintView(){
   const r=cur;if(!r)return;const g=M[r.g];
   const s=g?toS(g,+r.gv):0;
   const bnv=beanOf(r);
   $('#vwc').innerHTML=`<div class="rvh">${bnv?`<div class="rb">${bnv.look==='photo'?bagImg(bnv,'front'):bag3dImg(bnv)}</div>`:''}${BR.some(x=>x.id===r.br)?`<div class="rd">${drArt(r.br)}</div>`:''}</div><h4>${esc(r.bean||'Untitled recipe')}</h4>${r.roaster||brName(r)?`<p class="rs">${[r.roaster,brName(r)].filter(Boolean).map(esc).join('<br>')}</p>`:''}
 <div class="st"><div><small>Coffee</small><b>${esc(r.cf)}</b> g</div><div><small>Ratio</small><b>1:${esc(r.rt)}</b></div><div><small>Water</small><b>${esc(r.wt)}</b> g</div></div>
-<div class="gr"><div>${g?esc(g.n):'Grinder'}<small>${g?esc(meth(s)):''}</small></div><b>${g?esc(fmt(g,+r.gv)):esc(r.gv)}</b></div>
+${g?'<div class="gcar car" tabindex="0" role="group" aria-label="Grinder setting, swipe for another grinder"></div>':`<div class="gr"><div>Grinder</div><b>${esc(r.gv)}</b></div>`}
 ${(()=>{const m=MM[r.m],st=steps(r);return `<p class="ph">${m&&m.s?esc(mName(m)):'Pours'} <span>${st.length} pours, last at ${mmss(st[st.length-1][0])}</span></p><div class="sched">${rows(r)}</div><p class="note">Each mark is 20 g</p>${m&&m.s?`<div class="mi">${mInfo(m)}</div>`:''}`})()}`;
+  if(!g)return;
+  /* the recipe's own grinder first, then the ones we compare with */
+  const pi=r.g==='pb'||r.g!=='pm'&&(gs.a==='pb'||gs.b==='pb')?'pb':'pm',ids=[r.g,...[pi,'swm'].filter(id=>id!==r.g)];
+  const at=id=>{if(id===r.g)return fmt(g,+r.gv);const x=fromS(M[id],s);return x<0||x>M[id].mx?null:fmt(M[id],x)};
+  if(vsel.r!==r.id||!ids.includes(vsel.g))vsel={r:r.id,g:r.g};
+  Car($('#vwc .gcar'),ids,id=>`<div class="gs"><div class="ga">${artFor(id)}</div><div><p class="gn">${esc(M[id].n)}</p><b>${at(id)??'Out of range'}</b>${ids.filter(o=>o!==id).map(o=>`<p>${at(o)?at(o)+' on':'Out of range on'} ${esc(M[o].n)}</p>`).join('')}</div></div>`,id=>{vsel.g=id},vsel.g);
 }
 const DRA={
  v601:`<svg viewBox="0 0 100 80"><defs><linearGradient id="cW" x1="0" x2="1"><stop offset="0" stop-color="#cfcac2"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#bdb7ae"/></linearGradient></defs><g transform="translate(9 8) scale(.82)"><ellipse cx="50" cy="74" rx="32" ry="4" fill="#000" opacity=".15"/><path d="M80 17c15 2 15 22-6 24" fill="none" stroke="url(#cW)" stroke-width="6" stroke-linecap="round"/><path d="M16 12h68L59 54H41z" fill="url(#cW)" stroke="#0002"/><ellipse cx="50" cy="12" rx="34" ry="4.5" fill="#f4f1ec" stroke="#0002"/><ellipse cx="50" cy="12" rx="30" ry="3" fill="#cdbfae"/><rect x="38" y="54" width="24" height="6" fill="url(#cW)"/><ellipse cx="50" cy="62" rx="30" ry="5" fill="url(#cW)" stroke="#0002"/><path d="M27 17l16 33" stroke="#fff" stroke-width="2.5" opacity=".7"/></g></svg>`,
@@ -1098,8 +1176,8 @@ $('#bsv').addEventListener('click',async()=>{
 /* recipe form: pick from shelf */
 $('#bsh').addEventListener('change',e=>{const bn=beans.find(x=>x.id===e.target.value);if(!bn)return;b.bean=bn.name||'';b.roaster=bn.roaster||'';$('#bean').value=b.bean;$('#roaster').value=b.roaster;ls('bc1',b);e.target.value=''});
 /* grinder photos */
-document.querySelectorAll('.gart,#dart').forEach(el=>el.addEventListener('change',async e=>{
-  const inp=e.target;const f=inp.files&&inp.files[0];if(!f)return;const id=el.id==='dart'?'dr_'+b.br:gs[el.closest('.card').id];
+document.querySelectorAll('.gart,.dart').forEach(el=>el.addEventListener('change',async e=>{
+  const inp=e.target;const f=inp.files&&inp.files[0];if(!f)return;const id=inp.closest('[data-p]').dataset.p;
   try{
     const im=await loadImg(f);const W=im.naturalWidth,H=im.naturalHeight,m=Math.min(W,H);
     const box=[(W-m)/2/W,(H-m)/2/H,(W+m)/2/W,(H+m)/2/H];const bl=await toBlob(cut(im,box,360),.85);

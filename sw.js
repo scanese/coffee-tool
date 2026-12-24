@@ -1,5 +1,5 @@
 // Keeps the app working offline. Change VERSION whenever you upload a new index.html.
-const VERSION = 'coffee-v33';
+const VERSION = 'coffee-v34';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './firebase-config.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
